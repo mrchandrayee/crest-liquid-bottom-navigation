@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CREST — Liquid Bottom Navigation</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="browser">
+  <div class="traffic"><i></i><i></i><i></i></div>
+  <div class="brand">CREST <span>—</span> <b>HTML</b> <em>CSS</em> <strong>JS</strong></div>
+  <div class="address">localhost / crest</div>
+  <div class="traffic right"><i></i><i></i><i></i></div>
+</div>
+<main class="stage">
+  <section class="screen-copy" aria-live="polite">
+    <h1 id="screenTitle">Home</h1>
+    <p id="screenSubtitle">Everything, in one place.</p>
+  </section>
+  <div class="nav-wrap">
+    <nav class="nav-pill" aria-label="Main navigation">
+      <span class="liquid" id="liquid"><span class="liquid-wave"></span></span>
+      <button class="nav-button active" data-tab="Home" aria-label="Home" aria-current="page">
+        <svg viewBox="0 0 24 24"><path d="m3.5 10 8.5-7 8.5 7v10a1 1 0 0 1-1 1h-5.2v-6.4H9.7V21H4.5a1 1 0 0 1-1-1z"/></svg>
+      </button>
+      <button class="nav-button" data-tab="Messages" aria-label="Messages">
+        <svg viewBox="0 0 24 24"><path d="M20.2 11.4a8.2 8.2 0 0 1-8.4 7.8 9 9 0 0 1-3.6-.8L3 20l1.6-4.5a7.4 7.4 0 0 1-1.1-4.1A8.3 8.3 0 0 1 12 3a8.2 8.2 0 0 1 8.2 8.4Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
+        <i class="unread"></i>
+      </button>
+      <button class="nav-button" data-tab="Files" aria-label="Files">
+        <svg viewBox="0 0 24 24"><path d="M3.5 6.5a2 2 0 0 1 2-2h5l2 2h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>
+      </button>
+      <button class="nav-button" data-tab="Notifications" aria-label="Notifications">
+        <svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+        <i class="notice"></i>
+      </button>
+      <button class="nav-button" data-tab="Profile" aria-label="Profile">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+      </button>
+    </nav>
+    <p class="hint">Pick a tab — watch the bottom edge.</p>
+    <div class="pagination" aria-label="Navigation indicator">
+      <button class="dot active" data-dot="Home" aria-label="Home"></button>
+      <button class="dot" data-dot="Messages" aria-label="Messages"></button>
+      <button class="dot" data-dot="Profile" aria-label="Profile"></button>
+    </div>
+  </div>
+</main>
+<section class="code-strip" aria-label="Code preview">
+  <article class="code-card">
+    <header><span class="file-dot purple"></span><b>index.html</b></header>
+    <pre><code><span class="comment">&lt;!-- ONE disc, drawn twice:
+     as ink, and as a hole in
+     the outline it replaces --&gt;</span>
+<span class="tag">&lt;mask</span> id="cm-home-cut"&gt;
+  &lt;rect fill="#fff" /&gt;
+  &lt;circle class="ic__cut" /&gt;
+&lt;/mask&gt;
+
+&lt;g class="ic__line"
+   mask="url(#cm-home-cut)"&gt;
+
+  &lt;circle class="ic__flood"
+    mask="url(#cm-home)" /&gt;
+&lt;/g&gt;</code></pre>
+  </article>
+  <article class="code-card">
+    <header><span class="file-dot blue"></span><b>style.css</b></header>
+    <pre><code><span class="comment">/* both copies carry the SAME
+   scale, so the liquid level
+   is one edge, never two */</span>
+.ic__flood, .ic__cut {
+  transform: scale(var(--k));
+  transform-origin: 12px 24px;
+}
+
+<span class="comment">/* every length is a fraction
+   of ONE token: the pitch */</span>
+:root {
+  --bar-h: calc(var(--pitch)
+    * 1.19);
+}</code></pre>
+  </article>
+  <article class="code-card">
+    <header><span class="file-dot orange"></span><b>app.js</b></header>
+    <pre><code><span class="comment">// a moving body of liquid
+// cannot hold a peak — speed
+// flattens it, and the height
+// spring lags behind that:</span>
+const q = Math.abs(v) / V_MAX;
+
+front = hillW * (1 - .50 * q);
+back  = hillW * (1 + .85 * q);
+hT    = hillH * (1 - .32 * q);
+
+hv += (K*(hT - h) - C*hv) * dt;
+h  += hv * dt;</code></pre>
+  </article>
+</section>
+<script src="app.js"></script>
+</body></html>
